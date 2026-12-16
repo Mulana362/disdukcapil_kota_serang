@@ -1,0 +1,51 @@
+.post {
+  min-width: 0;
+}
+
+.media {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  background: var(--bg-alt);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: start;
+}
+
+.frame img,
+.frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.frame video {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaLink {
+  padding: 1rem;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  margin-top: 1rem;
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hallWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f4f8"/>
+      <stop offset="100%" stop-color="#d9e2ec"/>
+    </linearGradient>
+    <linearGradient id="counterWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#102a43"/>
+      <stop offset="70%" stop-color="#176b87"/>
+      <stop offset="100%" stop-color="#0b1d30"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bcccdc"/>
+      <stop offset="100%" stop-color="#829ab1"/>
+    </linearGradient>
+  </defs>
+  <!-- Wall -->
+  <rect width="1200" height="520" fill="url(#hallWall)"/>
+  
+  <!-- Ceiling Light Panels -->
+  <rect x="150" y="20" width="260" height="30" fill="#ffffff" rx="4" opacity="0.9"/>
+  <rect x="470" y="20" width="260" height="30" fill="#ffffff" rx="4" opacity="0.9"/>
+  <rect x="790" y="20" width="260" height="30" fill="#ffffff" rx="4" opacity="0.9"/>
+
+  <!-- Information Queue Display on Wall -->
+  <rect x="420" y="90" width="360" height="110" fill="#0b1b2b" rx="8" stroke="#d9b96d" stroke-width="3"/>
+  <text x="600" y="130" fill="#d9b96d" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="2">LOKET PELAYANAN ADMINDUK</text>
+  <text x="600" y="175" fill="#38bdf8" font-family="sans-serif" font-size="34" font-weight="900" text-anchor="middle">NOMOR ANTREAN: A-042</text>
+
+  <!-- Service Counters -->
+  <rect x="0" y="440" width="1200" height="140" fill="url(#counterWood)"/>
+  <rect x="0" y="430" width="1200" height="18" fill="#d9b96d"/>
+
+  <!-- Acrylic Dividers -->
+  <rect x="220" y="320" width="16" height="110" fill="#ffffff" opacity="0.35" rx="2"/>
+  <rect x="520" y="320" width="16" height="110" fill="#ffffff" opacity="0.35" rx="2"/>
+  <rect x="820" y="320" width="16" height="110" fill="#ffffff" opacity="0.35" rx="2"/>
+
+  <!-- Computer Monitors on Counter -->
+  <rect x="100" y="350" width="90" height="65" fill="#1f2937" rx="4"/>
+  <rect x="105" y="355" width="80" height="52" fill="#0284c7" opacity="0.8"/>
+  <rect x="140" y="415" width="10" height="15" fill="#4b5563"/>
+
+  <rect x="400" y="350" width="90" height="65" fill="#1f2937" rx="4"/>
+  <rect x="405" y="355" width="80" height="52" fill="#0284c7" opacity="0.8"/>
+  <rect x="440" y="415" width="10" height="15" fill="#4b5563"/>
+
+  <rect x="700" y="350" width="90" height="65" fill="#1f2937" rx="4"/>
+  <rect x="705" y="355" width="80" height="52" fill="#0284c7" opacity="0.8"/>
+  <rect x="740" y="415" width="10" height="15" fill="#4b5563"/>
+
+  <rect x="1000" y="350" width="90" height="65" fill="#1f2937" rx="4"/>
+  <rect x="1005" y="355" width="80" height="52" fill="#0284c7" opacity="0.8"/>
+  <rect x="1040" y="415" width="10" height="15" fill="#4b5563"/>
+
+  <!-- Floor -->
+  <rect x="0" y="580" width="1200" height="220" fill="url(#floorGrad)"/>
+
+  <!-- Waiting Chairs in Foreground -->
+  <g fill="#102a43" opacity="0.85">
+    <rect x="120" y="650" width="110" height="90" rx="12"/>
+    <rect x="260" y="650" width="110" height="90" rx="12"/>
+    <rect x="400" y="650" width="110" height="90" rx="12"/>
+    <rect x="680" y="650" width="110" height="90" rx="12"/>
+    <rect x="820" y="650" width="110" height="90" rx="12"/>
+    <rect x="960" y="650" width="110" height="90" rx="12"/>
+  </g>
+
+  <!-- Ambient Shadow Overlay -->
+  <rect width="1200" height="800" fill="#0a192f" opacity="0.12"/>
+</svg>

@@ -1,0 +1,251 @@
+.section {
+  padding-block: clamp(20px, 3.5vw, 40px) clamp(36px, 5vw, 68px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: clamp(18px, 2.6vw, 28px);
+}
+
+.document {
+  min-width: 0;
+  padding: clamp(22px, 3.6vw, 42px);
+  border-top: 3px solid var(--accent-gold);
+  overflow-wrap: anywhere;
+}
+
+.docHeader {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.agencyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.agencyCrest {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agencyCrest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.agencyText {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.agencyText small {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold-dark);
+}
+
+.agencyText strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.officialBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--accent-gold-dark);
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.titleBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.metaChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.categoryChip,
+.dateChip,
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.categoryChip {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.dateChip {
+  background: var(--bg-main);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.dateChip svg {
+  color: var(--accent-gold-dark);
+}
+
+.statusChip {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--accent-gold-dark);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-main);
+  font-size: clamp(1.42rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.visualWrap {
+  margin-top: 22px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.contentBody {
+  display: grid;
+  gap: 16px;
+  padding-block: 24px 28px;
+}
+
+.paragraph {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.01rem;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.emptyBody {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  border: 1px dashed var(--border-light);
+  color: var(--text-secondary);
+}
+
+.docFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.metaCard {
+  padding: clamp(18px, 2.6vw, 26px);
+}
+
+.metaHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.metaHeading svg {
+  color: var(--accent-gold-dark);
+  flex-shrink: 0;
+}
+
+.metaList {
+  margin: 6px 0 0;
+}
+
+.metaItem {
+  padding: 12px 0;
+}
+
+.metaItem + .metaItem {
+  border-top: 1px solid var(--border-light);
+}
+
+.metaItem:last-child {
+  padding-bottom: 0;
+}
+
+.metaItem dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.metaItem dt svg {
+  color: var(--accent-gold-dark);
+  flex-shrink: 0;
+}
+
+.metaItem dd {
+  margin: 4px 0 0 22px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .docFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .docFooter :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+}

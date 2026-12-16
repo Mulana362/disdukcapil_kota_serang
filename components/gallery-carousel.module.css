@@ -1,0 +1,83 @@
+.viewport {
+  --gallery-columns: 1;
+  --gallery-gap: clamp(14px, 2vw, 22px);
+  overflow: hidden;
+  padding-block: 3px 8px;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--gallery-columns) - 1) * var(--gallery-gap)) / var(--gallery-columns));
+  gap: var(--gallery-gap);
+}
+
+.track > div {
+  display: grid;
+  min-width: 0;
+}
+
+.navigation {
+  display: grid;
+  justify-items: center;
+  margin-top: 8px;
+}
+
+.controls,
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.controls {
+  gap: 8px;
+}
+
+.controls button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dot {
+  display: grid;
+  width: 28px;
+  min-height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot::before {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 50%;
+  content: "";
+}
+
+.dot[aria-current="true"]::before {
+  background: var(--text-main);
+  border-color: var(--text-main);
+}
+
+.dot:focus-visible {
+  border-radius: var(--radius-full);
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+@media (min-width: 701px) {
+  .viewport {
+    --gallery-columns: 2;
+  }
+}
+
+@media (min-width: 1050px) {
+  .viewport {
+    --gallery-columns: 3;
+  }
+}

@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+model User {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  email String @unique @db.VarChar(191)
+  passwordHash String @db.VarChar(255)
+  role Role @default(EDITOR)
+  image String? @db.VarChar(500)
+  isActive Boolean @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  articles Article[]
+  sessions Session[]
+  logs AuditLog[]
+  @@map("users")
+}
+model Category {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  slug String @unique @db.VarChar(191)
+  description String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  articles Article[]
+  @@map("categories")
+}
+model Article {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  slug String @unique @db.VarChar(191)
+  excerpt String? @db.Text
+  content String @db.LongText
+  image String? @db.VarChar(500)
+  status ContentStatus @default(DRAFT)
+  views Int @default(0)
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  authorId Int
+  categoryId Int?
+  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  @@index([authorId])
+  @@index([categoryId])
+  @@index([status, publishedAt])
+  @@map("articles")
+}
+model Service {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(150)
+  slug String @unique @db.VarChar(191)
+  description String @db.LongText
+  procedure String? @db.LongText
+  duration String? @db.VarChar(150)
+  cost String? @db.VarChar(150)
+  icon String? @db.VarChar(100)
+  image String? @db.VarChar(500)
+  status ContentStatus @default(DRAFT)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  requirements ServiceRequirement[]
+  @@index([status, sortOrder])
+  @@map("services")
+}
+model ServiceRequirement {
+  id Int @id @default(autoincrement())
+  serviceId Int
+  description String @db.Text
+  isRequired Boolean @default(true)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  @@index([serviceId])
+  @@map("service_requirements")
+}
+// Modular CMS: every kind has its own admin menu and published public view.
+model ContentEntry {
+  id Int @id @default(autoincrement())
+  kind String @db.VarChar(40)
+  title String @db.VarChar(255)
+  subtitle String? @db.VarChar(255)
+  slug String @db.VarChar(191)
+  body String? @db.LongText
+  educationHistory String? @db.LongText
+  careerHistory String? @db.LongText
+  organizationDuties String? @db.LongText
+  organizationScope String? @db.LongText
+  organizationServices String? @db.LongText
+  organizationDocuments String? @db.LongText
+  image String? @db.VarChar(500)
+  link String? @db.VarChar(500)
+  value String? @db.VarChar(255)
+  eventDate DateTime?
+  agendaCategory String? @db.VarChar(255)
+  agendaOrganizer String? @db.VarChar(255)
+  agendaAudience String? @db.LongText
+  bannerCategory String? @db.VarChar(24)
+  bannerStartsAt DateTime?
+  bannerEndsAt DateTime?
+  sortOrder Int @default(0)
+  status ContentStatus @default(DRAFT)
+  showOnHomepage Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([kind, slug])
+  @@index([kind, status, sortOrder])
+  @@index([kind, status, showOnHomepage, bannerEndsAt])
+  @@map("content_entries")
+}
+model Session {
+  id Int @id @default(autoincrement())
+  tokenHash String @unique @db.VarChar(64)
+  userId Int
+  expiresAt DateTime
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@map("cms_sessions")
+}
+model AuditLog {
+  id Int @id @default(autoincrement())
+  userId Int?
+  action String @db.VarChar(100)
+  detail String @db.VarChar(500)
+  createdAt DateTime @default(now())
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@map("activity_logs")
+}
+model Survey {
+  id Int @id @default(autoincrement())
+  rating Int
+  createdAt DateTime @default(now())
+  voteKey String? @unique @db.VarChar(64)
+  email String? @db.VarChar(191)
+  name String? @db.VarChar(120)
+  service String? @db.VarChar(120)
+  comment String? @db.VarChar(300)
+  emailVerifiedAt DateTime?
+  @@index([emailVerifiedAt, createdAt])
+  @@map("surveys")
+}
+model SurveyVerification {
+  tokenHash String @id @db.VarChar(64)
+  email String @unique @db.VarChar(191)
+  name String @db.VarChar(120)
+  codeHash String @db.VarChar(64)
+  attempts Int @default(0)
+  sentAt DateTime
+  expiresAt DateTime
+  usedAt DateTime?
+  @@index([expiresAt])
+  @@map("survey_verifications")
+}
+model SurveySession {
+  tokenHash String @id @db.VarChar(64)
+  email String @db.VarChar(191)
+  name String @db.VarChar(120)
+  verifiedAt DateTime
+  expiresAt DateTime
+  @@index([expiresAt])
+  @@map("survey_sessions")
+}
+model LoginThrottle {
+  key String @id @db.VarChar(64)
+  attempts Int @default(0)
+  until DateTime
+  @@map("login_throttles")
+}
+
+model DistrictStat {
+  id Int @id @default(autoincrement())
+  code String @unique @db.VarChar(20)
+  name String @db.VarChar(120)
+  slug String @unique @db.VarChar(120)
+  maleCount Int @default(0)
+  femaleCount Int @default(0)
+  population Int @default(0)
+  familyHeads Int @default(0)
+  subdistricts String @db.Text
+  periodLabel String? @db.VarChar(120)
+  sortOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([sortOrder])
+  @@map("district_stats")
+}
+
+enum CertificateScope {
+  OPD
+  WALI_KOTA
+  WAKIL_WALI_KOTA
+}
+
+model AwardCertificate {
+  id          Int              @id @default(autoincrement())
+  scope       CertificateScope
+  title       String           @db.VarChar(255)
+  issuer      String           @db.VarChar(255)
+  year        Int
+  description String?          @db.LongText
+  image       String           @db.VarChar(500)
+  sortOrder   Int              @default(1)
+  status      ContentStatus    @default(PUBLISHED)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([scope, status, sortOrder, year])
+  @@map("award_certificates")
+}

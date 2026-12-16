@@ -1,0 +1,94 @@
+.detail {
+  display: grid;
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.profile,
+.section {
+  padding: clamp(18px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  border-top: 3px solid var(--accent-gold);
+}
+
+.profile h2,
+.section h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-main);
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.profile h2 svg,
+.section h2 svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--accent-gold-dark);
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  background: var(--accent-gold-light);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.description {
+  max-width: 78ch;
+  margin-top: 12px;
+  white-space: pre-line;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: inherit;
+  align-items: start;
+}
+
+.section ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 1.2em;
+  color: var(--text-secondary);
+  list-style: disc;
+}
+
+.section li::marker {
+  color: var(--accent-gold-dark);
+}
+
+.link {
+  color: var(--text-main);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.back {
+  justify-self: start;
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.back svg {
+  flex-shrink: 0;
+}

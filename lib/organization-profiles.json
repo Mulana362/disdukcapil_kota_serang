@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "bidang-pendaftaran-penduduk",
+    "title": "Bidang Pelayanan Pendaftaran Penduduk",
+    "subtitle": "Pendaftaran Penduduk",
+    "value": "Bidang Pelayanan",
+    "body": "Bidang ini menyelenggarakan pelayanan pendaftaran penduduk. Kepala Bidang memimpin pelaksanaan pelayanan dan bertanggung jawab kepada Kepala Dinas.",
+    "organizationDuties": "Menyiapkan perencanaan dan kebijakan teknis pelayanan pendaftaran penduduk.\nMengoordinasikan pelayanan dan penerbitan dokumen pendaftaran penduduk.\nMendokumentasikan dan mengevaluasi pelaksanaan pelayanan.",
+    "organizationScope": "Identitas penduduk.\nPindah datang penduduk.\nPendataan penduduk.",
+    "organizationServices": "Pencatatan Biodata Penduduk\nKartu Keluarga (KK) | /layanan/kartu-keluarga\nKTP Elektronik (KTP-el) | /layanan/ktp-elektronik\nKartu Identitas Anak (KIA) | /layanan/kartu-identitas-anak\nPindah dan Datang (SKPWNI) | /layanan/pindah-datang-penduduk\nIdentitas Kependudukan Digital (IKD) | /layanan/identitas-kependudukan-digital",
+    "organizationDocuments": "Peraturan Wali Kota Serang Nomor 119 Tahun 2021, Pasal 8 | https://jdih.serangkota.go.id/po-content/uploads/perwal_disdukcapil_1.pdf#page=9\nDaftar layanan resmi Disdukcapil Kota Serang | https://disdukcapil.serangkota.go.id/detailpost/layanan-disdukcapil-kota-serang-bukan-cuma-urus-ktp\nPeraturan Presiden Nomor 96 Tahun 2018, Pasal 2 | https://peraturan.bpk.go.id/Details/97804/perpres-no-96-tahun-2018"
+  },
+  {
+    "slug": "bidang-pencatatan-sipil",
+    "title": "Bidang Pelayanan Pencatatan Sipil",
+    "subtitle": "Pencatatan Sipil",
+    "value": "Bidang Pelayanan",
+    "body": "Bidang ini menyelenggarakan pelayanan pencatatan sipil. Kepala Bidang memimpin pelaksanaan pelayanan dan bertanggung jawab kepada Kepala Dinas.",
+    "organizationDuties": "Menyiapkan perencanaan dan kebijakan teknis pencatatan sipil.\nMengoordinasikan pelayanan dan penerbitan dokumen pencatatan sipil.\nMendokumentasikan dan mengevaluasi pelaksanaan pelayanan.",
+    "organizationScope": "Kelahiran dan kematian.\nPerkawinan dan perceraian.\nPerubahan status anak dan pewarganegaraan.",
+    "organizationServices": "Akta Kelahiran | /layanan/akta-kelahiran\nAkta Kematian | /layanan/akta-kematian\nAkta Perkawinan | /layanan/akta-perkawinan\nAkta Perceraian\nPencatatan Pengakuan dan Pengesahan Anak",
+    "organizationDocuments": "Peraturan Wali Kota Serang Nomor 119 Tahun 2021, Pasal 9 | https://jdih.serangkota.go.id/po-content/uploads/perwal_disdukcapil_1.pdf#page=10\nDaftar layanan resmi Disdukcapil Kota Serang | https://disdukcapil.serangkota.go.id/detailpost/layanan-disdukcapil-kota-serang-bukan-cuma-urus-ktp"
+  },
+  {
+    "slug": "bidang-piak",
+    "title": "Bidang Pengelolaan Informasi dan Administrasi Kependudukan",
+    "subtitle": "Pengelolaan Sistem Informasi",
+    "value": "Bidang PIAK",
+    "body": "Bidang ini mengelola sistem informasi dan data administrasi kependudukan. Kepala Bidang bertanggung jawab kepada Kepala Dinas.",
+    "organizationDuties": "Menyiapkan perencanaan dan kebijakan teknis pengelolaan informasi administrasi kependudukan.\nMengoordinasikan dan mengawasi pelaksanaan pengelolaan sistem dan data.\nMengevaluasi pelaksanaan pengelolaan informasi administrasi kependudukan.",
+    "organizationScope": "Pengelolaan Sistem Informasi Administrasi Kependudukan (SIAK).\nPengolahan dan penyajian data kependudukan.\nTata kelola teknologi informasi dan komunikasi serta sumber daya manusia.",
+    "organizationServices": null,
+    "organizationDocuments": "Peraturan Wali Kota Serang Nomor 119 Tahun 2021, Pasal 10 | https://jdih.serangkota.go.id/po-content/uploads/perwal_disdukcapil_1.pdf#page=11\nPanduan SIAK Disdukcapil Kota Serang | https://disdukcapil.serangkota.go.id/pages/panduan-siak-disdukcapil-kota-serang"
+  },
+  {
+    "slug": "bidang-inovasi-pelayanan",
+    "title": "Bidang Pemanfaatan Data dan Inovasi Pelayanan",
+    "subtitle": "Kerja Sama & Inovasi",
+    "value": "Bidang PDIP",
+    "body": "Bidang ini menangani pemanfaatan data dan dokumen kependudukan, kerja sama, serta inovasi pelayanan. Kepala Bidang bertanggung jawab kepada Kepala Dinas.",
+    "organizationDuties": "Menyiapkan perencanaan dan kebijakan teknis pemanfaatan data serta inovasi pelayanan.\nMengoordinasikan pemanfaatan data dan dokumen kependudukan, kerja sama, serta inovasi pelayanan.\nMelaksanakan dan mengevaluasi kegiatan pada lingkup bidang.",
+    "organizationScope": "Pemanfaatan data dan dokumen kependudukan.\nKerja sama administrasi kependudukan.\nPengembangan inovasi pelayanan.",
+    "organizationServices": null,
+    "organizationDocuments": "Peraturan Wali Kota Serang Nomor 119 Tahun 2021, Pasal 11 | https://jdih.serangkota.go.id/po-content/uploads/perwal_disdukcapil_1.pdf#page=12"
+  }
+]

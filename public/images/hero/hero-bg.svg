@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b2038"/>
+      <stop offset="40%" stop-color="#14365d"/>
+      <stop offset="70%" stop-color="#1d4d7a"/>
+      <stop offset="100%" stop-color="#2a6595"/>
+    </linearGradient>
+    <linearGradient id="buildingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#182c44"/>
+      <stop offset="50%" stop-color="#263f5c"/>
+      <stop offset="100%" stop-color="#1c334d"/>
+    </linearGradient>
+    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d6e0ea"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#b8c8d8"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b78a8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#123450" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="plazaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#24374a"/>
+      <stop offset="100%" stop-color="#0e1b29"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="75%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e9c882" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#1d4d7a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <rect width="1920" height="1080" fill="url(#sunGlow)"/>
+  
+  <!-- Distant Cityscape Silhouettes -->
+  <path d="M0,720 L150,710 L280,680 L350,680 L420,700 L560,670 L680,690 L850,660 L980,680 L1150,650 L1300,680 L1500,670 L1700,690 L1920,680 L1920,800 L0,800 Z" fill="#0f233a" opacity="0.6"/>
+
+  <!-- Main Civic Building Facade -->
+  <rect x="200" y="320" width="1520" height="460" fill="url(#buildingGrad)" rx="6"/>
+  <!-- Grand Pediment Roof -->
+  <polygon points="150,320 960,180 1770,320" fill="#1b3450"/>
+  <polygon points="200,320 960,200 1720,320" fill="#254366"/>
+  
+  <!-- Architectural Frieze -->
+  <rect x="180" y="310" width="1560" height="35" fill="#325378"/>
+  <rect x="220" y="315" width="1480" height="8" fill="#d9b96d" opacity="0.7"/>
+
+  <!-- Grand Pillars -->
+  <g fill="url(#pillarGrad)">
+    <rect x="320" y="345" width="48" height="420" rx="4"/>
+    <rect x="460" y="345" width="48" height="420" rx="4"/>
+    <rect x="600" y="345" width="48" height="420" rx="4"/>
+    <rect x="740" y="345" width="48" height="420" rx="4"/>
+    <rect x="880" y="345" width="48" height="420" rx="4"/>
+    <rect x="990" y="345" width="48" height="420" rx="4"/>
+    <rect x="1130" y="345" width="48" height="420" rx="4"/>
+    <rect x="1270" y="345" width="48" height="420" rx="4"/>
+    <rect x="1410" y="345" width="48" height="420" rx="4"/>
+    <rect x="1550" y="345" width="48" height="420" rx="4"/>
+  </g>
+
+  <!-- Large Glass Windows behind Pillars -->
+  <g fill="url(#glassGrad)">
+    <rect x="380" y="370" width="70" height="180" rx="3"/>
+    <rect x="520" y="370" width="70" height="180" rx="3"/>
+    <rect x="660" y="370" width="70" height="180" rx="3"/>
+    <rect x="800" y="370" width="70" height="180" rx="3"/>
+    <rect x="1050" y="370" width="70" height="180" rx="3"/>
+    <rect x="1190" y="370" width="70" height="180" rx="3"/>
+    <rect x="1330" y="370" width="70" height="180" rx="3"/>
+    <rect x="1470" y="370" width="70" height="180" rx="3"/>
+
+    <rect x="380" y="580" width="70" height="170" rx="3"/>
+    <rect x="520" y="580" width="70" height="170" rx="3"/>
+    <rect x="660" y="580" width="70" height="170" rx="3"/>
+    <rect x="800" y="580" width="70" height="170" rx="3"/>
+    <rect x="1050" y="580" width="70" height="170" rx="3"/>
+    <rect x="1190" y="580" width="70" height="170" rx="3"/>
+    <rect x="1330" y="580" width="70" height="170" rx="3"/>
+    <rect x="1470" y="580" width="70" height="170" rx="3"/>
+  </g>
+
+  <!-- Center Portal / Grand Entrance -->
+  <rect x="930" y="540" width="60" height="225" fill="#0b1b2b" rx="4"/>
+  <rect x="910" y="530" width="100" height="14" fill="#d9b96d"/>
+
+  <!-- Podium Steps -->
+  <polygon points="120,765 1800,765 1860,820 60,820" fill="#2c425a"/>
+  <polygon points="60,820 1860,820 1920,880 0,880" fill="#1e3246"/>
+
+  <!-- Plaza Ground Floor -->
+  <rect x="0" y="880" width="1920" height="200" fill="url(#plazaGrad)"/>
+
+  <!-- Flagpole & Indonesian National Flag -->
+  <line x1="960" y1="190" x2="960" y2="40" stroke="#d5e2ed" stroke-width="4"/>
+  <rect x="962" y="45" width="90" height="28" fill="#e52d27"/>
+  <rect x="962" y="73" width="90" height="28" fill="#ffffff"/>
+
+  <!-- Vignette Lighting Overlay -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#051220" stop-opacity="0.85"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

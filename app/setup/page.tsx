@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { setupAction } from "@/lib/actions";
+export const dynamic="force-dynamic";
+export default async function Setup({searchParams}:{searchParams:Promise<{error?:string}>}){if(await prisma.user.count())redirect("/login");const q=await searchParams;return <main className="wrap section"><form className="card form-card narrow" action={setupAction}><Link className="text-link" href="/login">Kembali ke login</Link><h1>Inisialisasi Akun Admin</h1><p>Hanya untuk instalasi pertama. Gunakan token rahasia dari file .env lokal. Jangan bagikan token atau password.</p>{!process.env.CMS_SETUP_TOKEN&&<p className="error-msg">CMS_SETUP_TOKEN belum dikonfigurasi.</p>}{q.error&&<p className="error-msg">Data tidak valid atau akun sudah tersedia.</p>}<label>Token setup<input type="password" name="token" required maxLength={200}/></label><label>Nama<input name="name" required maxLength={150}/></label><label>Email<input name="email" type="email" required maxLength={191}/></label><label>Password (minimal 12 karakter)<input name="password" type="password" required minLength={12} maxLength={128} autoComplete="new-password"/></label><button className="btn primary" disabled={!process.env.CMS_SETUP_TOKEN}>Buat akun Admin</button></form></main>}
